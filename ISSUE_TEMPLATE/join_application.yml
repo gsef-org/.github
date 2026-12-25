@@ -1,0 +1,81 @@
+name: 📝 会員入会申請 / Membership Join Application
+description: 世界学生エンジニア連盟（GSEF）への入会を申請します / Apply for membership in Global Student Engineers Federation (GSEF)
+title: "[Join] "
+labels: ["membership", "join-application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # 会員入会申請 / Membership Join Application
+
+        このフォームを送信することで、会則（BYLAWS.md）および行動規範（CODE_OF_CONDUCT.md）に同意したものとみなされます。
+        By submitting this form, you agree to the Bylaws (BYLAWS.md) and Code of Conduct (CODE_OF_CONDUCT.md).
+
+  - type: dropdown
+    id: membership_category
+    attributes:
+      label: 希望する会員区分 / Desired Membership Category
+      description: ご自身に該当する会員区分を選択してください / Select the membership category that applies to you.
+      options:
+        - 本会員 / Regular Member（満25歳に達する日の属する年度の末日までの個人・議決権・立候補権あり）
+        - 準会員 / Associate Member（満25歳に達する日の属する年度の末日までの個人・議決権・立候補権なし）
+        - 賛助会員 / Supporting Member（満25歳を超えた個人、または支援する法人・団体）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: age_category
+    attributes:
+      label: 年齢区分確認 / Age Category Confirmation
+      description: 満25歳に達する日の属する年度の末日までに該当しますか？ / Are you under the age limit (through Dec 31 of the year turning 25)?
+      options:
+        - 「満25歳に達する日の属する年度の末日まで」に該当する / Under 25 (through Dec 31 of the year turning 25)
+        - 満25歳を超えている / Over 25
+    validations:
+      required: true
+
+  - type: input
+    id: github_id
+    attributes:
+      label: ハンドルネーム / GitHub ID / Handle Name / GitHub ID
+      description: GitHub のユーザー名を入力してください / Enter your GitHub username.
+      placeholder: "例: hanako-dev"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fields_of_interest
+    attributes:
+      label: 得意分野・関心事 / Fields of Interest
+      description: 複数選択可能です / Multiple selections allowed.
+      multiple: true
+      options:
+        - プログラミング / Programming
+        - インフラ・DevOps / Infrastructure & DevOps
+        - AI・機械学習 / AI & Machine Learning
+        - UI/UXデザイン / UI/UX Design
+        - 企画・広報 / Planning & Public Relations
+        - 法務・コンプライアンス / Legal & Compliance
+        - その他 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: self_introduction
+    attributes:
+      label: 自己紹介とやりたいこと / Self-Introduction and What You Want to Do
+      description: 自己紹介と、連盟でやりたいこと・貢献したいことを自由に記入してください / Write your self-introduction and what you want to do or contribute to in the federation.
+      placeholder: 自己紹介とやりたいことをここに記入...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: 同意事項 / Agreements
+      description: 以下すべてにチェックを入れてください / Check all of the following.
+      options:
+        - label: 会則（BYLAWS.md）に同意します / I agree to the Bylaws (BYLAWS.md)
+          required: true
+        - label: 行動規範（CODE_OF_CONDUCT.md）に同意します / I agree to the Code of Conduct (CODE_OF_CONDUCT.md)
+          required: true

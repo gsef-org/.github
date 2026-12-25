@@ -1,0 +1,70 @@
+name: 📧 本会員専用 @ryopc.org メールアドレス付与申請 / Regular Member Dedicated Email Address Request (@ryopc.org)
+description: 本会員向けの運営協力ドメイン（@ryopc.org）専用メールアドレスを申請します / Apply for a dedicated email address using the operation support domain (@ryopc.org) for Regular Members
+title: "[Email Request] "
+labels: ["membership", "email-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # 本会員専用 @ryopc.org メールアドレス付与申請 / Regular Member Dedicated Email Address Request (@ryopc.org)
+
+        本フォームは本会員（Regular Member）のみ利用可能です。準会員・賛助会員は申請できません。
+        This form is available for Regular Members only. Associate Members and Supporting Members cannot apply.
+
+  - type: input
+    id: github_id
+    attributes:
+      label: GitHub ID / GitHub ID
+      description: 本会員であることの確認のため、GitHub のユーザー名を入力してください / Enter your GitHub username to verify Regular Member status.
+      placeholder: "例: hanako-dev"
+    validations:
+      required: true
+
+  - type: input
+    id: email_first_choice
+    attributes:
+      label: 希望するアカウント名（第1希望） / Desired Account Name (1st Choice)
+      description: "@ryopc.org の前部分を入力してください（例: hanako） / Enter the part before @ryopc.org (e.g., hanako)."
+      placeholder: hanako
+    validations:
+      required: true
+
+  - type: input
+    id: email_second_choice
+    attributes:
+      label: 希望するアカウント名（第2希望） / Desired Account Name (2nd Choice)
+      description: 第1希望が使えない場合の代替案を入力してください / Enter an alternative in case your 1st choice is unavailable.
+      placeholder: hanako.dev
+    validations:
+      required: false
+
+  - type: input
+    id: forward_email
+    attributes:
+      label: 転送先メールアドレス / Forwarding Destination Email Address
+      description: Cloudflare Email Routing 等の転送先メールアドレスを入力してください / Enter the forwarding destination email address (e.g., via Cloudflare Email Routing).
+      placeholder: "例: hanako@example.com"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: 主な利用目的 / Main Purpose of Use
+      description: メールアドレスの主な利用用途を選択してください / Select the main purpose of using the email address.
+      options:
+        - OSS開発のGitコミット / Git commits for OSS development
+        - 連盟プロジェクト連絡 / Federation project communication
+        - 両方 / Both
+        - その他 / Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: 同意事項 / Agreements
+      description: 会則第3章に基づき、以下に同意します / Based on Bylaws Chapter 3, agree to the following.
+      options:
+        - label: 会則第3章（適正利用・資格喪失時の停止）に同意します / I agree to Bylaws Chapter 3 (proper use, suspension upon loss of qualification)
+          required: true
